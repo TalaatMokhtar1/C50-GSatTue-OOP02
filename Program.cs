@@ -38,6 +38,149 @@
 
             #endregion
 
+            #region Question 6
+            // 6 - Build a Console Application 
+
+            // 1 & 2. Create a DeliveryCenter and read the center name from the user
+            string centerName = ReadRequiredString("Enter Delivery Center Name: ");
+            DeliveryCenter center = new DeliveryCenter(centerName);
+            Console.WriteLine();
+
+            // 3 & 6. Read data for StandardShipment and create it
+            Console.WriteLine("--- Enter Standard Shipment Data ---");
+            string stdCode = ReadRequiredString("Tracking Code: ");
+            string stdDesc = ReadRequiredString("Description: ");
+            decimal stdWeight = ReadPositiveDecimal("Weight: ");
+            decimal stdFee = ReadPositiveDecimal("Delivery Fee: ");
+            DeliveryAddress stdAddress = ReadAddress();
+            StandardShipment standardShipment = new StandardShipment(stdCode, stdDesc, stdWeight, stdFee, stdAddress);
+            Console.WriteLine();
+
+            // 4 & 6. Read data for ExpressShipment and create it
+            Console.WriteLine("--- Enter Express Shipment Data ---");
+            string expCode = ReadRequiredString("Tracking Code: ");
+            string expDesc = ReadRequiredString("Description: ");
+            decimal expWeight = ReadPositiveDecimal("Weight: ");
+            decimal expFee = ReadPositiveDecimal("Delivery Fee: ");
+            decimal extraFee = ReadNonNegativeDecimal("Extra Fee: ");
+            DeliveryAddress expAddress = ReadAddress();
+            ExpressShipment expressShipment = new ExpressShipment(expCode, expDesc, expWeight, expFee, expAddress, extraFee);
+            Console.WriteLine();
+
+            // 5 & 6. Read data for InternationalShipment and create it
+            Console.WriteLine("--- Enter International Shipment Data ---");
+            string intlCode = ReadRequiredString("Tracking Code: ");
+            string intlDesc = ReadRequiredString("Description: ");
+            decimal intlWeight = ReadPositiveDecimal("Weight: ");
+            decimal intlFee = ReadPositiveDecimal("Delivery Fee: ");
+            string destCountry = ReadRequiredString("Destination Country: ");
+            decimal customsFee = ReadNonNegativeDecimal("Customs Fee: ");
+            DeliveryAddress intlAddress = ReadAddress();
+            InternationalShipment internationalShipment = new InternationalShipment(intlCode, intlDesc, intlWeight, intlFee, intlAddress, destCountry, customsFee);
+            Console.WriteLine();
+
+            // 7. Add the shipments to the delivery center
+            if (center.AddShipment(standardShipment))
+                Console.WriteLine("Shipment Added Successfully.");
+            if (center.AddShipment(expressShipment))
+                Console.WriteLine("Shipment Added Successfully.");
+            if (center.AddShipment(internationalShipment))
+                Console.WriteLine("Shipment Added Successfully.");
+            Console.WriteLine();
+
+            // 8. Print all shipments
+            center.PrintAllShipments();
+            Console.WriteLine();
+
+            // 9. Search for a shipment using the tracking code indexer
+            string searchCode = ReadRequiredString("Enter Tracking Code to Search: ");
+            Shipment? foundShipment = center[searchCode];
+            if (foundShipment != null)
+            {
+                Console.WriteLine("Shipment Found:");
+                foundShipment.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+            Console.WriteLine();
+
+            // 10. Remove one shipment using its tracking code
+            string removeCode = ReadRequiredString("Enter Tracking Code to Remove: ");
+            bool isRemoved = center.RemoveShipment(removeCode);
+            if (isRemoved)
+            {
+                Console.WriteLine("Shipment Removed Successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+            Console.WriteLine();
+
+            // 11. Print the remaining shipments
+            Console.WriteLine("========================================");
+            Console.WriteLine("Remaining Shipments");
+            center.PrintAllShipments();
+
+            static string ReadRequiredString(string prompt)
+            {
+                string input;
+                bool isValid;
+                do
+                {
+                    Console.Write(prompt);
+                    input = Console.ReadLine() ?? "";
+                    isValid = !string.IsNullOrWhiteSpace(input);
+                } while (!isValid);
+                return input;
+            }
+
+            static decimal ReadPositiveDecimal(string prompt)
+            {
+                decimal value;
+                bool isValid;
+                do
+                {
+                    Console.Write(prompt);
+                    isValid = decimal.TryParse(Console.ReadLine(), out value);
+                } while (!isValid || value <= 0);
+                return value;
+            }
+
+            static decimal ReadNonNegativeDecimal(string prompt)
+            {
+                decimal value;
+                bool isValid;
+                do
+                {
+                    Console.Write(prompt);
+                    isValid = decimal.TryParse(Console.ReadLine(), out value);
+                } while (!isValid || value < 0);
+                return value;
+            }
+
+            static int ReadPositiveInt(string prompt)
+            {
+                int value;
+                bool isValid;
+                do
+                {
+                    Console.Write(prompt);
+                    isValid = int.TryParse(Console.ReadLine(), out value);
+                } while (!isValid || value <= 0);
+                return value;
+            }
+
+            static DeliveryAddress ReadAddress()
+            {
+                string city = ReadRequiredString("City: ");
+                string street = ReadRequiredString("Street: ");
+                int buildingNumber = ReadPositiveInt("Building Number: ");
+                return new DeliveryAddress(city, street, buildingNumber);
+            }
+            #endregion
         }
     }
 }
