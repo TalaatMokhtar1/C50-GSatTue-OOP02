@@ -23,6 +23,21 @@
 
             #endregion
 
+
+            #region Question 2
+            // a) الParent (Base) class هو: Shipment
+            // b) الChild (Derived) class هو: ExpressShipment
+            // c) الmembers اللي ExpressShipment بيرثها:
+            //    بيرث الproperty اللي اسمها TrackingCode من Shipment
+            //    (وكمان بيرث ال methods الأساسية من object زي ToString(), Equals(), GetHashCode(), GetType()).
+            // d) ليه ال Inheritance أحسن من تكرار نفس الكود في كذا class؟
+            //    1- إعادة استخدام الكود (Code Reusability): بنكتب الخصائص والـ methods المشتركة مرة واحدة بس في الـ Parent، وكل الـ Child classes بتاخدها جاهزة من غير تكرار.
+            //    2- سهولة الصيانة والتعديل (Maintainability): لو احتاجنا نعدّل قاعدة أو نصلّح غلطة في حاجة مشتركة بنعدّلها في مكان واحد (Shipment) والتعديل بيسمّع في كل الكلاسات الوارثة أوتوماتيك.
+            //    3- التنظيم ودعم الـ Polymorphism: نقدر نجمع كل أنواع الشحنات في array واحدة من نوع Shipment[] ونوسع المشروع بسهولة لو ضفنا نوع شحنة جديد  بعد كدا
+
+
+            #endregion
+
         }
     }
 }
